@@ -1,0 +1,82 @@
+import React, { useState } from "react";
+import {
+  WayfindingDisplay,
+  Destination,
+} from "@/components/wayfinding/WayfindingDisplay";
+
+const sampleDestinations: Destination[] = [
+  {
+    id: "1",
+    name: "24-HR Urgent Care Centre",
+    direction: "right",
+    iconType: "urgent-care",
+    unitNumber: "A01-05",
+  },
+  {
+    id: "2",
+    name: "Ward 8",
+    direction: "right",
+    iconType: "ward",
+    unitNumber: "",
+  },
+  {
+    id: "3",
+    name: "Endoscopy Centre",
+    direction: "left",
+    iconType: "endoscopy",
+    unitNumber: "D01-05",
+  },
+  {
+    id: "4",
+    name: "NUCOHS Dental Clinic",
+    direction: "left",
+    iconType: "dental",
+    unitNumber: "D01-01",
+  },
+  {
+    id: "5",
+    name: "Ear, Nose And Throat Centre",
+    direction: "left",
+    iconType: "ent",
+    unitNumber: "C01-01",
+  },
+  {
+    id: "6",
+    name: "General Surgery Clinic",
+    direction: "left",
+    iconType: "surgery",
+    unitNumber: "C03-01",
+  },
+  {
+    id: "7",
+    name: "Ward 2",
+    direction: "left",
+    iconType: "ward",
+    unitNumber: "",
+  },
+  {
+    id: "8",
+    name: "Ward 3",
+    direction: "left",
+    iconType: "ward",
+    unitNumber: "",
+  },
+];
+
+const SignboardScreen = () => {
+  const [maxDestinations, setMaxDestinations] = useState<1 | 2 | 4 | 8>(8);
+
+  return (
+    <div className="min-h-screen bg-background">
+      {/* Wayfinding Display */}
+      <WayfindingDisplay
+        zone="D"
+        level="1"
+        destinations={sampleDestinations}
+        maxDestinations={maxDestinations}
+      />
+    </div>
+  );
+};
+
+export default SignboardScreen;
