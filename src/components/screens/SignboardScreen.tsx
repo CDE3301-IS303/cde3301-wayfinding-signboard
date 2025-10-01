@@ -64,7 +64,7 @@ const sampleDestinations: Destination[] = [
 ];
 
 const SignboardScreen = () => {
-  const [maxDestinations, setMaxDestinations] = useState<1 | 2 | 4 | 8>(8);
+  const [maxDestinations, setMaxDestinations] = useState<1 | 2 | 4 | 8>(4);
 
   return (
     <div className="min-h-screen bg-background">

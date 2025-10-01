@@ -11,57 +11,33 @@ export const DirectionalArrow: React.FC<DirectionalArrowProps> = ({
   direction,
   className = "",
 }) => {
-  const baseClasses = `w-8 h-8 fill-current ${className}`;
+  const commonProps = {
+    className: `hover:opacity-80 ${className}`,
+  };
 
   switch (direction) {
     case "up":
       return (
-        <img
-          src="/icons/upstair.svg"
-          alt="Upstair Icon"
-          className="w-8 h-8 hover:opacity-80"
-        />
+        <img src="/icons/upstair.svg" alt="Upstair Icon" {...commonProps} />
       );
     case "down":
       return (
-        <img
-          src="/icons/downstair.svg"
-          alt="Downstair Icon"
-          className="w-8 h-8 hover:opacity-80"
-        />
+        <img src="/icons/downstair.svg" alt="Downstair Icon" {...commonProps} />
       );
     case "straight":
       return (
-        <img
-          src="/icons/straight.svg"
-          alt="Straight Icon"
-          className="w-8 h-8 hover:opacity-80"
-        />
+        <img src="/icons/straight.svg" alt="Straight Icon" {...commonProps} />
       );
     case "left":
       return (
-        <img
-          src="/icons/left.svg"
-          alt="Left Arrow Icon"
-          className="w-8 h-8 hover:opacity-80"
-        />
+        <img src="/icons/left.svg" alt="Left Arrow Icon" {...commonProps} />
       );
     case "right":
       return (
-        <img
-          src="/icons/right.svg"
-          alt="Right Arrow Icon"
-          className="w-8 h-8 hover:opacity-80"
-        />
+        <img src="/icons/right.svg" alt="Right Arrow Icon" {...commonProps} />
       );
     case "back":
-      return (
-        <img
-          src="/icons/back.svg"
-          alt="Back Icon"
-          className="w-8 h-8 hover:opacity-80"
-        />
-      );
+      return <img src="/icons/back.svg" alt="Back Icon" {...commonProps} />;
     default:
       return null;
   }

@@ -38,10 +38,10 @@ export const WayfindingDisplay: React.FC<WayfindingDisplayProps> = ({
   // Determine text size based on number of destinations
   const getTextSize = () => {
     const count = displayedDestinations.length;
-    if (count <= 1) return "text-4xl";
-    if (count <= 2) return "text-3xl";
-    if (count <= 4) return "text-2xl";
-    return "text-xl";
+    if (count <= 1) return "text-[clamp(3rem,8vw,8rem)]";
+    if (count <= 2) return "text-[clamp(2.5rem,6vw,6rem)]";
+    if (count <= 4) return "text-[clamp(1.5rem,4vw,4rem)]";
+    return "text-[clamp(1rem,2.5vw,2rem)]";
   };
 
   // Determine spacing based on number of destinations
@@ -54,7 +54,7 @@ export const WayfindingDisplay: React.FC<WayfindingDisplayProps> = ({
   };
 
   return (
-    <div className="min-h-screen bg-background p-8">
+    <div className="flex flex-col min-h-screen bg-background p-8">
       {/* Header */}
       <div className="mb-8">
         <div className="bg-zone text-zone-foreground px-8 py-6 rounded-lg shadow-lg">
@@ -65,18 +65,18 @@ export const WayfindingDisplay: React.FC<WayfindingDisplayProps> = ({
       </div>
 
       {/* Destinations Grid */}
-      <div className={`grid ${getGridLayout()} gap-4 max-w-6xl mx-auto`}>
+      <div className={`flex-1 grid ${getGridLayout()} gap-6`}>
         {displayedDestinations.map((destination) => (
           <div
             key={destination.id}
-            className={`bg-destination border-2 border-destination-border rounded-lg shadow-md hover:shadow-lg transition-shadow duration-200 ${getSpacing()}`}
+            className={`bg-destination border-2 border-destination-border rounded-lg shadow-md hover:shadow-lg transition-shadow duration-200 ${getSpacing()} flex items-center h-full`}
           >
-            <div className="flex items-center justify-between px-8 h-full">
+            <div className="flex items-center justify-between px-8 w-full">
               {/* Direction Arrow */}
               <div className="flex-shrink-0 mr-6">
                 <DirectionalArrow
                   direction={destination.direction}
-                  className="text-primary w-12 h-12"
+                  className="text-primary w-[6vh] h-[6vh]"
                 />
               </div>
 
@@ -92,7 +92,7 @@ export const WayfindingDisplay: React.FC<WayfindingDisplayProps> = ({
                 <div className="bg-iconBg rounded-full p-4">
                   <MedicalIcon
                     type={destination.iconType}
-                    className="w-10 h-10"
+                    className="w-[5vh] h-[5vh]"
                   />
                 </div>
               </div>
