@@ -35,21 +35,12 @@ export const WayfindingDisplay: React.FC<WayfindingDisplayProps> = ({
     return "grid-rows-8";
   };
 
-  // Dynamic text sizing based on name length
-  const getTextSize = (text: string) => {
-    const length = text.length;
-
-    // Adjust the text size dynamically based on the character length
-    if (length <= 10) {
-      return "text-[clamp(3rem,8vw,8rem)]"; // Large text for shorter names
-    }
-    if (length <= 20) {
-      return "text-[clamp(2.5rem,6vw,6rem)]"; // Medium text for medium-length names
-    }
-    if (length <= 30) {
-      return "text-[clamp(2rem,5vw,5rem)]"; // Smaller text for longer names
-    }
-    return "text-[clamp(1rem,4vw,4rem)]"; // Very small text for very long names
+  const getTextSize = () => {
+    const count = displayedDestinations.length;
+    if (count <= 1) return "text-[clamp(5rem,12vw,12rem)]";
+    if (count <= 2) return "text-[clamp(3.5rem,9vw,9rem)]";
+    if (count <= 4) return "text-[clamp(3rem,8vw,8rem)]";
+    return "text-[clamp(2.5rem,6vw,6rem)]";
   };
 
   const getUnitNumberSize = () => {
@@ -94,28 +85,27 @@ export const WayfindingDisplay: React.FC<WayfindingDisplayProps> = ({
 
               {/* Destination Name */}
               <div
-                className={`flex-1 ${getTextSize(
-                  destination.name
-                )} font-semibold text-foreground text-left`}
+                className={`flex-1 ${getTextSize()} font-semibold text-foreground text-left`}
               >
                 {destination.name}
               </div>
 
-              {/* Medical Icon */}
-              <div className="flex-shrink-0 mx-6">
+              {/* Container for Medical Icon and Unit Number */}
+              <div className="flex-shrink-0 mx-6 flex flex-col items-center">
+                {/* Medical Icon */}
                 <div className="bg-iconBg rounded-full p-4">
                   <MedicalIcon
                     type={destination.iconType}
                     className="w-[6vh] h-[6vh]"
                   />
                 </div>
-              </div>
 
-              {/* Unit Number */}
-              <div
-                className={`flex-shrink-0 text-right ${getUnitNumberSize()} font-mono text-codeText font-medium`}
-              >
-                {destination.unitNumber}
+                {/* Unit Number */}
+                <div
+                  className={`flex-shrink-0 text-right ${getUnitNumberSize()} font-mono text-codeText font-medium`}
+                >
+                  {destination.unitNumber}
+                </div>
               </div>
             </div>
           </div>
