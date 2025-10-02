@@ -35,13 +35,25 @@ export const WayfindingDisplay: React.FC<WayfindingDisplayProps> = ({
     return "grid-rows-8";
   };
 
-  // Determine text size based on number of destinations
-  const getTextSize = () => {
-    const count = displayedDestinations.length;
-    if (count <= 1) return "text-[clamp(3rem,8vw,8rem)]";
-    if (count <= 2) return "text-[clamp(2.5rem,6vw,6rem)]";
-    if (count <= 4) return "text-[clamp(1.5rem,4vw,4rem)]";
-    return "text-[clamp(1rem,2.5vw,2rem)]";
+  // Dynamic text sizing based on name length
+  const getTextSize = (text: string) => {
+    const length = text.length;
+
+    // Adjust the text size dynamically based on the character length
+    if (length <= 10) {
+      return "text-[clamp(3rem,8vw,8rem)]"; // Large text for shorter names
+    }
+    if (length <= 20) {
+      return "text-[clamp(2.5rem,6vw,6rem)]"; // Medium text for medium-length names
+    }
+    if (length <= 30) {
+      return "text-[clamp(2rem,5vw,5rem)]"; // Smaller text for longer names
+    }
+    return "text-[clamp(1rem,4vw,4rem)]"; // Very small text for very long names
+  };
+
+  const getUnitNumberSize = () => {
+    return "text-[clamp(2rem,3vw,4rem)]";
   };
 
   // Determine spacing based on number of destinations
@@ -56,7 +68,7 @@ export const WayfindingDisplay: React.FC<WayfindingDisplayProps> = ({
   return (
     <div className="flex flex-col min-h-screen bg-background p-8">
       {/* Header */}
-      <div className="mb-8">
+      <div className="mb-4">
         <div className="bg-zone text-zone-foreground px-8 py-6 rounded-lg shadow-lg">
           <h1 className="text-5xl font-bold text-center">
             Zone {zone} - Level {level}
@@ -76,13 +88,15 @@ export const WayfindingDisplay: React.FC<WayfindingDisplayProps> = ({
               <div className="flex-shrink-0 mr-6">
                 <DirectionalArrow
                   direction={destination.direction}
-                  className="text-primary w-[6vh] h-[6vh]"
+                  className="text-primary w-[7vh] h-[7vh]"
                 />
               </div>
 
               {/* Destination Name */}
               <div
-                className={`flex-1 ${getTextSize()} font-semibold text-foreground text-left`}
+                className={`flex-1 ${getTextSize(
+                  destination.name
+                )} font-semibold text-foreground text-left`}
               >
                 {destination.name}
               </div>
@@ -92,14 +106,14 @@ export const WayfindingDisplay: React.FC<WayfindingDisplayProps> = ({
                 <div className="bg-iconBg rounded-full p-4">
                   <MedicalIcon
                     type={destination.iconType}
-                    className="w-[5vh] h-[5vh]"
+                    className="w-[6vh] h-[6vh]"
                   />
                 </div>
               </div>
 
               {/* Unit Number */}
               <div
-                className={`flex-shrink-0 text-right ${getTextSize()} font-mono text-codeText font-medium`}
+                className={`flex-shrink-0 text-right ${getUnitNumberSize()} font-mono text-codeText font-medium`}
               >
                 {destination.unitNumber}
               </div>
