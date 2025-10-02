@@ -35,6 +35,14 @@ export const WayfindingDisplay: React.FC<WayfindingDisplayProps> = ({
     return "grid-rows-8";
   };
 
+  const getDirectionalArrowSize = () => {
+    const count = displayedDestinations.length;
+    if (count <= 1) return "w-[10vh] h-[10vh]";
+    if (count <= 2) return "w-[8vh] h-[8vh]";
+    if (count <= 4) return "w-[7vh] h-[7vh]";
+    return "w-[7vh] h-[7vh]";
+  };
+
   const getTextSize = () => {
     const count = displayedDestinations.length;
     if (count <= 1) return "text-[clamp(5rem,12vw,12rem)]";
@@ -43,16 +51,28 @@ export const WayfindingDisplay: React.FC<WayfindingDisplayProps> = ({
     return "text-[clamp(2.5rem,6vw,6rem)]";
   };
 
+  const getMedicalIconSize = () => {
+    const count = displayedDestinations.length;
+    if (count <= 1) return "w-[10vh] h-[10vh]";
+    if (count <= 2) return "w-[8vh] h-[8vh]";
+    if (count <= 4) return "w-[6vh] h-[6vh]";
+    return "w-[6vh] h-[6vh]";
+  };
+
   const getUnitNumberSize = () => {
+    const count = displayedDestinations.length;
+    if (count <= 1) return "text-[clamp(3rem,6vw,6rem)]";
+    if (count <= 2) return "text-[clamp(2.5rem,5vw,5rem)]";
+    if (count <= 4) return "text-[clamp(2rem,3vw,4rem)]";
     return "text-[clamp(2rem,3vw,4rem)]";
   };
 
   // Determine spacing based on number of destinations
   const getSpacing = () => {
     const count = displayedDestinations.length;
-    if (count <= 1) return "py-12";
-    if (count <= 2) return "py-8";
-    if (count <= 4) return "py-6";
+    if (count <= 1) return "py-6";
+    if (count <= 2) return "py-4";
+    if (count <= 4) return "py-2";
     return "py-4";
   };
 
@@ -79,7 +99,7 @@ export const WayfindingDisplay: React.FC<WayfindingDisplayProps> = ({
               <div className="flex-shrink-0 mr-6">
                 <DirectionalArrow
                   direction={destination.direction}
-                  className="text-primary w-[7vh] h-[7vh]"
+                  className={`text-primary ${getDirectionalArrowSize()}`}
                 />
               </div>
 
@@ -96,7 +116,7 @@ export const WayfindingDisplay: React.FC<WayfindingDisplayProps> = ({
                 <div className="bg-iconBg rounded-full p-4">
                   <MedicalIcon
                     type={destination.iconType}
-                    className="w-[6vh] h-[6vh]"
+                    className={`${getMedicalIconSize()}`}
                   />
                 </div>
 
