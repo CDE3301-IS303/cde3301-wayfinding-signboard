@@ -65,6 +65,21 @@ const sampleDestinations: Destination[] = [
 
 const SignboardScreen = () => {
   const [maxDestinations, setMaxDestinations] = useState<1 | 2 | 4 | 8>(4);
+  const [page, setPage] = useState(0); // 0: first 4, 1: next 4
+
+  // Animate between pages every 10 seconds
+  React.useEffect(() => {
+    const interval = setInterval(() => {
+      setPage((prev) => (prev === 0 ? 1 : 0));
+    }, 10000); // 10 seconds
+    return () => clearInterval(interval);
+  }, []);
+
+  // Slice destinations for current page
+  const pagedDestinations = sampleDestinations.slice(
+    page * maxDestinations,
+    page * maxDestinations + maxDestinations
+  );
 
   return (
     <div className="min-h-screen bg-background">
@@ -72,7 +87,7 @@ const SignboardScreen = () => {
       <WayfindingDisplay
         zone="D"
         level="1"
-        destinations={sampleDestinations}
+        destinations={pagedDestinations}
         maxDestinations={maxDestinations}
       />
     </div>
