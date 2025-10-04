@@ -3,6 +3,7 @@ import {
   WayfindingDisplay,
   Destination,
 } from "@/components/wayfinding/WayfindingDisplay";
+import { DIRECTION_ORDER } from "@/components/wayfinding/DirectionalArrows";
 
 const sampleDestinations: Destination[] = [
   {
@@ -22,7 +23,7 @@ const sampleDestinations: Destination[] = [
   {
     id: "3",
     name: "Endoscopy Centre",
-    direction: "left",
+    direction: "here",
     iconType: "endoscopy",
     unitNumber: "D01-05",
   },
@@ -75,8 +76,15 @@ const SignboardScreen = () => {
     return () => clearInterval(interval);
   }, []);
 
-  // Slice destinations for current page
-  const pagedDestinations = sampleDestinations.slice(
+  // Sort all destinations by fixed direction order first
+  const sortedAllDestinations = [...sampleDestinations].sort(
+    (a, b) =>
+      DIRECTION_ORDER.indexOf(a.direction) -
+      DIRECTION_ORDER.indexOf(b.direction)
+  );
+
+  // Then slice for current page
+  const pagedDestinations = sortedAllDestinations.slice(
     page * maxDestinations,
     page * maxDestinations + maxDestinations
   );

@@ -1,6 +1,13 @@
 import React from "react";
 
-export type Direction = "up" | "straight" | "left" | "right" | "back" | "down";
+export type Direction =
+  | "here"
+  | "up"
+  | "straight"
+  | "left"
+  | "right"
+  | "back"
+  | "down";
 
 interface DirectionalArrowProps {
   direction: Direction;
@@ -16,6 +23,8 @@ export const DirectionalArrow: React.FC<DirectionalArrowProps> = ({
   };
 
   switch (direction) {
+    case "here":
+      return <img src="/icons/here.svg" alt="Here Icon" {...commonProps} />;
     case "up":
       return (
         <img src="/icons/upstair.svg" alt="Upstair Icon" {...commonProps} />
@@ -44,6 +53,7 @@ export const DirectionalArrow: React.FC<DirectionalArrowProps> = ({
 };
 
 export const DIRECTION_ORDER: Direction[] = [
+  "here",
   "up",
   "straight",
   "left",
