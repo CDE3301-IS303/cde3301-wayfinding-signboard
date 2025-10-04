@@ -15,6 +15,7 @@ import {
   CriticalCare,
   AmbulatoryClinic,
   SocialWork,
+  Kidneys,
 } from "healthicons-react";
 
 export type MedicalIconType =
@@ -32,7 +33,8 @@ export type MedicalIconType =
   | "rehab"
   | "icu"
   | "outpatient"
-  | "care";
+  | "care"
+  | "dialysis";
 
 interface MedicalIconProps {
   type: MedicalIconType;
@@ -76,6 +78,8 @@ export const MedicalIcon: React.FC<MedicalIconProps> = ({
       return <AmbulatoryClinic className={baseClasses} />;
     case "care":
       return <SocialWork className={baseClasses} />;
+    case "dialysis":
+      return <Kidneys className={baseClasses} />;
 
     // Add more cases for other icon types as needed
     default:
