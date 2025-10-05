@@ -8,7 +8,7 @@ import { DIRECTION_ORDER } from "@/components/wayfinding/DirectionalArrows";
 const sampleDestinations: Destination[] = [
   {
     id: "1",
-    name: "24-HR Urgent Care Centre",
+    name: "Urgent Care Centre",
     direction: "right",
     iconType: "urgent-care",
     unitNumber: "A01-05",
@@ -88,7 +88,7 @@ const SignboardScreen = () => {
   const [csvDirections, setCsvDirections] = useState<Record<string, string>>(
     {}
   );
-  const [userDestination, setUserDestination] = useState<null | Destination>(
+  const [userDestination, setUserDestination] = useState<null | Destination[]>(
     null
   );
   const timeoutRef = useRef<NodeJS.Timeout | null>(null);
@@ -121,39 +121,52 @@ const SignboardScreen = () => {
         if (!res.ok) return;
         const data = await res.json();
         const events = data.events;
-        if (!Array.isArray(events) || events.length === 0) return;
-        const latest = events[0];
-        if (lastEventId.current === latest._id) return;
-        lastEventId.current = latest._id;
-
-        // Only handle if signboardId matches
-        // if ((latest.signboardId || latest.signboard_id) !== SIGNBOARD_ID) {
-        //   return;
-        // }
-
-        // Fetch user destination
-        const userRes = await fetch(
-          `http://localhost:8000/users/destination/${latest.rfid_tag_id}`
-        );
-        if (!userRes.ok) return;
-        const userDest = await userRes.json();
-        // Lookup direction from CSV
-        const direction =
-          csvDirections[userDest.destination_name] || "straight";
-        setUserDestination({
-          id: latest.rfid_tag_id,
-          name: userDest.destination_name,
-          direction: direction as (typeof DIRECTION_ORDER)[number],
-          iconType: userDest.destination_icon || "ward",
-          unitNumber: userDest.destination_unitNumber || "",
-        });
-        setMaxDestinations(1);
-        // Hide after duration
-        if (timeoutRef.current) clearTimeout(timeoutRef.current);
-        timeoutRef.current = setTimeout(() => {
+        if (!Array.isArray(events) || events.length === 0) {
           setUserDestination(null);
           setMaxDestinations(DEFAULT_MAX_DESTINATIONS);
-        }, USER_DISPLAY_DURATION);
+          return;
+        }
+
+        // Determine how many destinations to show: 4, 2, or 1
+        let showCount: 1 | 2 | 4 = 1;
+        if (events.length >= 4) showCount = 4;
+        else if (events.length >= 2) showCount = 2;
+
+        // Take the most recent events
+        const recentEvents = events.slice(0, showCount);
+
+        // Fetch destination details for each event
+        const userDestinations: Destination[] = [];
+        for (const ev of recentEvents) {
+          const userRes = await fetch(
+            `http://localhost:8000/users/destination/${ev.rfid_tag_id}`
+          );
+          if (!userRes.ok) continue;
+          const userDest = await userRes.json();
+          const direction =
+            csvDirections[userDest.destination_name] || "straight";
+          userDestinations.push({
+            id: ev.rfid_tag_id,
+            name: userDest.destination_name,
+            direction: direction as (typeof DIRECTION_ORDER)[number],
+            iconType: userDest.destination_icon || "ward",
+            unitNumber: userDest.destination_unitNumber || "",
+          });
+        }
+
+        if (userDestinations.length > 0) {
+          setUserDestination(userDestinations);
+          setMaxDestinations(showCount);
+          // Hide after duration
+          if (timeoutRef.current) clearTimeout(timeoutRef.current);
+          timeoutRef.current = setTimeout(() => {
+            setUserDestination(null);
+            setMaxDestinations(DEFAULT_MAX_DESTINATIONS);
+          }, USER_DISPLAY_DURATION);
+        } else {
+          setUserDestination(null);
+          setMaxDestinations(DEFAULT_MAX_DESTINATIONS);
+        }
       } catch (e) {
         // ignore errors
       }
@@ -177,7 +190,7 @@ const SignboardScreen = () => {
 
   // If userDestination is set, show only that
   const displayDestinations = userDestination
-    ? [userDestination]
+    ? userDestination
     : pagedDestinations;
 
   return (
