@@ -45,7 +45,7 @@ export const WayfindingDisplay: React.FC<WayfindingDisplayProps> = ({
 
   const getTextSize = () => {
     const count = displayedDestinations.length;
-    if (count <= 1) return "text-[clamp(5rem,12vw,12rem)]";
+    // if (count <= 1) return "text-[clamp(4rem,10vw,10rem)]";
     if (count <= 2) return "text-[clamp(3.5rem,9vw,9rem)]";
     if (count <= 4) return "text-[clamp(3rem,8vw,8rem)]";
     return "text-[clamp(2.5rem,6vw,6rem)]";
@@ -53,7 +53,7 @@ export const WayfindingDisplay: React.FC<WayfindingDisplayProps> = ({
 
   const getMedicalIconSize = () => {
     const count = displayedDestinations.length;
-    if (count <= 1) return "w-[10vh] h-[10vh]";
+    if (count <= 1) return "w-[9vh] h-[9vh]";
     if (count <= 2) return "w-[8vh] h-[8vh]";
     if (count <= 4) return "w-[6vh] h-[6vh]";
     return "w-[6vh] h-[6vh]";
@@ -61,7 +61,6 @@ export const WayfindingDisplay: React.FC<WayfindingDisplayProps> = ({
 
   const getUnitNumberSize = () => {
     const count = displayedDestinations.length;
-    if (count <= 1) return "text-[clamp(3rem,6vw,6rem)]";
     if (count <= 2) return "text-[clamp(2.5rem,5vw,5rem)]";
     if (count <= 4) return "text-[clamp(2rem,3vw,4rem)]";
     return "text-[clamp(2rem,3vw,4rem)]";

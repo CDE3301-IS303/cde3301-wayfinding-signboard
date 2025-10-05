@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import {
   WayfindingDisplay,
   Destination,
@@ -64,17 +64,103 @@ const sampleDestinations: Destination[] = [
   },
 ];
 
-const SignboardScreen = () => {
-  const [maxDestinations, setMaxDestinations] = useState<1 | 2 | 4 | 8>(4);
-  const [page, setPage] = useState(0); // 0: first 4, 1: next 4
+const SIGNBOARD_ID = "0";
+const POLL_INTERVAL = 3000; // ms
+const USER_DISPLAY_DURATION = 20000; // ms
 
-  // Animate between pages every 10 seconds
-  React.useEffect(() => {
+function parseCSV(csv: string): Record<string, string> {
+  const lines = csv.split("\n").filter(Boolean);
+  const result: Record<string, string> = {};
+  for (let i = 1; i < lines.length; i++) {
+    const [name, direction] = lines[i].split(/,(.+)/); // allow commas in name
+    if (name && direction)
+      result[name.replace(/^"|"$/g, "").trim()] = direction.trim();
+  }
+  return result;
+}
+
+const SignboardScreen = () => {
+  const DEFAULT_MAX_DESTINATIONS: 1 | 2 | 4 | 8 = 4;
+  const [maxDestinations, setMaxDestinations] = useState<1 | 2 | 4 | 8>(
+    DEFAULT_MAX_DESTINATIONS
+  );
+  const [page, setPage] = useState(0); // 0: first 4, 1: next 4
+  const [csvDirections, setCsvDirections] = useState<Record<string, string>>(
+    {}
+  );
+  const [userDestination, setUserDestination] = useState<null | Destination>(
+    null
+  );
+  const timeoutRef = useRef<NodeJS.Timeout | null>(null);
+  const lastEventId = useRef<string | null>(null);
+
+  // Load CSV directions on mount
+  useEffect(() => {
+    fetch(`/lookup/signboard_${SIGNBOARD_ID}/directions.csv`)
+      .then((res) => res.text())
+      .then((csv) => setCsvDirections(parseCSV(csv)));
+  }, []);
+
+  // Animate between pages every 10 seconds (only if not showing user destination)
+  useEffect(() => {
+    if (userDestination) return;
     const interval = setInterval(() => {
       setPage((prev) => (prev === 0 ? 1 : 0));
-    }, 10000); // 10 seconds
+    }, 10000);
     return () => clearInterval(interval);
-  }, []);
+  }, [userDestination]);
+
+  // Poll for new RFID events
+  useEffect(() => {
+    const poll = async () => {
+      try {
+        const res = await fetch(
+          "http://localhost:8000/rfid_events/recent_unique?signboard_id=" +
+            SIGNBOARD_ID
+        );
+        if (!res.ok) return;
+        const data = await res.json();
+        const events = data.events;
+        if (!Array.isArray(events) || events.length === 0) return;
+        const latest = events[0];
+        if (lastEventId.current === latest._id) return;
+        lastEventId.current = latest._id;
+
+        // Only handle if signboardId matches
+        // if ((latest.signboardId || latest.signboard_id) !== SIGNBOARD_ID) {
+        //   return;
+        // }
+
+        // Fetch user destination
+        const userRes = await fetch(
+          `http://localhost:8000/users/destination/${latest.rfid_tag_id}`
+        );
+        if (!userRes.ok) return;
+        const userDest = await userRes.json();
+        // Lookup direction from CSV
+        const direction =
+          csvDirections[userDest.destination_name] || "straight";
+        setUserDestination({
+          id: latest.rfid_tag_id,
+          name: userDest.destination_name,
+          direction: direction as (typeof DIRECTION_ORDER)[number],
+          iconType: userDest.destination_icon || "ward",
+          unitNumber: userDest.destination_unitNumber || "",
+        });
+        setMaxDestinations(1);
+        // Hide after duration
+        if (timeoutRef.current) clearTimeout(timeoutRef.current);
+        timeoutRef.current = setTimeout(() => {
+          setUserDestination(null);
+          setMaxDestinations(DEFAULT_MAX_DESTINATIONS);
+        }, USER_DISPLAY_DURATION);
+      } catch (e) {
+        // ignore errors
+      }
+    };
+    const interval = setInterval(poll, POLL_INTERVAL);
+    return () => clearInterval(interval);
+  }, [csvDirections]);
 
   // Sort all destinations by fixed direction order first
   const sortedAllDestinations = [...sampleDestinations].sort(
@@ -89,13 +175,18 @@ const SignboardScreen = () => {
     page * maxDestinations + maxDestinations
   );
 
+  // If userDestination is set, show only that
+  const displayDestinations = userDestination
+    ? [userDestination]
+    : pagedDestinations;
+
   return (
     <div className="min-h-screen bg-background">
       {/* Wayfinding Display */}
       <WayfindingDisplay
         zone="D"
         level="1"
-        destinations={pagedDestinations}
+        destinations={displayDestinations}
         maxDestinations={maxDestinations}
       />
     </div>
