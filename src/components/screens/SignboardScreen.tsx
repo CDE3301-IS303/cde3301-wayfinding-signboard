@@ -3,7 +3,10 @@ import {
   WayfindingDisplay,
   Destination,
 } from "@/components/wayfinding/WayfindingDisplay";
-import { DIRECTION_ORDER } from "@/components/wayfinding/DirectionalArrows";
+import {
+  Direction,
+  DIRECTION_ORDER,
+} from "@/components/wayfinding/DirectionalArrows";
 
 const sampleDestinations: Destination[] = [
   {
@@ -91,8 +94,10 @@ const SignboardScreen = () => {
   const [userDestination, setUserDestination] = useState<null | Destination[]>(
     null
   );
+  const [combinedDestinations, setCombinedDestinations] = useState<
+    Destination[]
+  >([]);
   const timeoutRef = useRef<NodeJS.Timeout | null>(null);
-  const lastEventId = useRef<string | null>(null);
 
   // Load CSV directions on mount
   useEffect(() => {
@@ -100,6 +105,67 @@ const SignboardScreen = () => {
       .then((res) => res.text())
       .then((csv) => setCsvDirections(parseCSV(csv)));
   }, []);
+
+  // Fetch combined destinations when CSV directions are loaded
+  useEffect(() => {
+    if (Object.keys(csvDirections).length === 0) return;
+    const fetchCombined = async () => {
+      try {
+        const res = await fetch(
+          "http://localhost:8000/stats/combined_top4?signboard_id=" +
+            SIGNBOARD_ID
+        );
+        if (!res.ok) throw new Error("Failed to fetch combined destinations");
+        const data = await res.json();
+        const combinedList = Array.isArray(data.combined_list)
+          ? data.combined_list
+          : [];
+        // Convert to Destination[]
+        const fetchedDestinations: Destination[] = combinedList.map(
+          (item: {
+            destination_id: string;
+            destination_name: string;
+            destination_icon: string;
+            destination_unitNumber: string;
+          }) => ({
+            id: item.destination_id,
+            name: item.destination_name,
+            direction: (csvDirections[item.destination_name] ||
+              "straight") as Direction,
+            iconType: item.destination_icon || "ward",
+            unitNumber: item.destination_unitNumber || "",
+          })
+        );
+
+        // Fill up to 8 with unique sampleDestinations
+        const namesSet = new Set(fetchedDestinations.map((d) => d.name));
+        const fillDestinations: Destination[] = [];
+        for (const d of sampleDestinations) {
+          if (!namesSet.has(d.name)) {
+            fillDestinations.push({
+              ...d,
+              direction: (csvDirections[d.name] || d.direction) as Direction,
+            });
+            namesSet.add(d.name);
+            if (fetchedDestinations.length + fillDestinations.length >= 8)
+              break;
+          }
+        }
+        setCombinedDestinations(
+          [...fetchedDestinations, ...fillDestinations].slice(0, 8)
+        );
+      } catch (e) {
+        // fallback to sampleDestinations if fetch fails
+        setCombinedDestinations(
+          sampleDestinations.slice(0, 8).map((d) => ({
+            ...d,
+            direction: (csvDirections[d.name] || d.direction) as Direction,
+          }))
+        );
+      }
+    };
+    fetchCombined();
+  }, [csvDirections]);
 
   // Animate between pages every 10 seconds (only if not showing user destination)
   useEffect(() => {
@@ -176,7 +242,7 @@ const SignboardScreen = () => {
   }, [csvDirections]);
 
   // Sort all destinations by fixed direction order first
-  const sortedAllDestinations = [...sampleDestinations].sort(
+  const sortedAllDestinations = [...combinedDestinations].sort(
     (a, b) =>
       DIRECTION_ORDER.indexOf(a.direction) -
       DIRECTION_ORDER.indexOf(b.direction)
