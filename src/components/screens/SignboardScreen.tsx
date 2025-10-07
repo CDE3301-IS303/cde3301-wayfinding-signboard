@@ -12,16 +12,18 @@ const sampleDestinations: Destination[] = [
   {
     id: "1",
     name: "Urgent Care Centre",
-    direction: "right",
+    direction: "left",
     iconType: "urgent-care",
     unitNumber: "A01-05",
+    floor: "1",
   },
   {
     id: "2",
-    name: "Ward 8",
+    name: "Rehabilitation 1",
     direction: "right",
     iconType: "ward",
     unitNumber: "",
+    floor: "1",
   },
   {
     id: "3",
@@ -29,6 +31,7 @@ const sampleDestinations: Destination[] = [
     direction: "here",
     iconType: "endoscopy",
     unitNumber: "D01-05",
+    floor: "1",
   },
   {
     id: "4",
@@ -36,6 +39,7 @@ const sampleDestinations: Destination[] = [
     direction: "left",
     iconType: "dental",
     unitNumber: "D01-01",
+    floor: "1",
   },
   {
     id: "5",
@@ -43,27 +47,31 @@ const sampleDestinations: Destination[] = [
     direction: "left",
     iconType: "ent",
     unitNumber: "C01-01",
+    floor: "1",
   },
   {
     id: "6",
-    name: "General Surgery Clinic",
+    name: "Surgery Centre",
     direction: "left",
     iconType: "surgery",
     unitNumber: "C03-01",
+    floor: "1",
   },
   {
     id: "7",
     name: "Ward 2",
-    direction: "left",
+    direction: "up",
     iconType: "ward",
     unitNumber: "",
+    floor: "2",
   },
   {
     id: "8",
     name: "Ward 3",
-    direction: "left",
+    direction: "up",
     iconType: "ward",
     unitNumber: "",
+    floor: "2",
   },
 ];
 
@@ -127,6 +135,7 @@ const SignboardScreen = () => {
             destination_name: string;
             destination_icon: string;
             destination_unitNumber: string;
+            destination_floor: string;
           }) => ({
             id: item.destination_id,
             name: item.destination_name,
@@ -134,6 +143,7 @@ const SignboardScreen = () => {
               "straight") as Direction,
             iconType: item.destination_icon || "ward",
             unitNumber: item.destination_unitNumber || "",
+            floor: item.destination_floor || "",
           })
         );
 
@@ -217,6 +227,7 @@ const SignboardScreen = () => {
             direction: direction as (typeof DIRECTION_ORDER)[number],
             iconType: userDest.destination_icon || "ward",
             unitNumber: userDest.destination_unitNumber || "",
+            floor: userDest.destination_floor || "",
           });
         }
 

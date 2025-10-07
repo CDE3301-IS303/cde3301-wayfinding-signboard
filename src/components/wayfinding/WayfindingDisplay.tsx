@@ -8,6 +8,7 @@ export interface Destination {
   direction: Direction;
   iconType: MedicalIconType;
   unitNumber: string;
+  floor: string;
 }
 
 interface WayfindingDisplayProps {
@@ -95,11 +96,18 @@ export const WayfindingDisplay: React.FC<WayfindingDisplayProps> = ({
           >
             <div className="flex items-center justify-between px-8 w-full">
               {/* Direction Arrow */}
-              <div className="flex-shrink-0 mr-6">
+              <div className="flex-shrink-0 mr-6 flex flex-col items-center">
                 <DirectionalArrow
                   direction={destination.direction}
                   className={`text-primary ${getDirectionalArrowSize()}`}
                 />
+                {/* Show floor number below arrow if direction is up or down */}
+                {(destination.direction === "up" ||
+                  destination.direction === "down") && (
+                  <div className="mt-2 text-xl font-bold text-primary">
+                    Level {destination.floor}
+                  </div>
+                )}
               </div>
 
               {/* Destination Name */}
