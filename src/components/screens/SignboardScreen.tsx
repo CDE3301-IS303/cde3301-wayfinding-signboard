@@ -22,7 +22,7 @@ const sampleDestinations: Destination[] = [
     name: "Rehabilitation 1",
     direction: "right",
     iconType: "ward",
-    unitNumber: "",
+    unitNumber: "D01-04",
     floor: "1",
   },
   {
