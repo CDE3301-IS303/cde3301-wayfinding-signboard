@@ -209,7 +209,7 @@ const SignboardScreen = () => {
         else if (events.length >= 2) showCount = 2;
 
         // Take the most recent events
-        const recentEvents = events.slice(0, showCount);
+        const recentEvents = events.slice(0, showCount).reverse();
 
         // Fetch destination details for each event
         const userDestinations: Destination[] = [];
