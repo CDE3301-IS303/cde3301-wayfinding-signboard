@@ -120,7 +120,7 @@ const SignboardScreen = () => {
     const fetchCombined = async () => {
       try {
         const res = await fetch(
-          "http://localhost:8000/stats/combined_top4?signboard_id=" +
+          `${process.env.NEXT_PUBLIC_BASE_URL}/stats/combined_top4?signboard_id=` +
             SIGNBOARD_ID
         );
         if (!res.ok) throw new Error("Failed to fetch combined destinations");
@@ -191,7 +191,7 @@ const SignboardScreen = () => {
     const poll = async () => {
       try {
         const res = await fetch(
-          "http://localhost:8000/rfid_events/recent_unique?signboard_id=" +
+          `${process.env.NEXT_PUBLIC_BASE_URL}/rfid_events/recent_unique?signboard_id=` +
             SIGNBOARD_ID
         );
         if (!res.ok) return;
@@ -215,7 +215,7 @@ const SignboardScreen = () => {
         const userDestinations: Destination[] = [];
         for (const ev of recentEvents) {
           const userRes = await fetch(
-            `http://localhost:8000/users/destination/${ev.rfid_tag_id}`
+            `${process.env.NEXT_PUBLIC_BASE_URL}/users/destination/${ev.rfid_tag_id}`
           );
           if (!userRes.ok) continue;
           const userDest = await userRes.json();
