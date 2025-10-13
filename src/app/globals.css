@@ -36,8 +36,9 @@ All colors MUST be HSL.
     --input: 220 13% 91%;
     --ring: 220 13% 18%;
 
-    /* Wayfinding specific colors */
-    --zone-header: 120 60% 65%;
+    /* Wayfinding specific colours */
+    --zone-b-header: 60 100% 45%;
+    --zone-d-header: 120 60% 65%;
     --zone-header-foreground: 0 0% 100%;
     --destination-bg: 0 0% 100%;
     --destination-border: 220 13% 91%;

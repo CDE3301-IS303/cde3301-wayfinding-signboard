@@ -27,6 +27,13 @@ export const WayfindingDisplay: React.FC<WayfindingDisplayProps> = ({
   // Limit destinations to maxDestinations
   const displayedDestinations = destinations.slice(0, maxDestinations);
 
+  const zoneClass = () => {
+    if (process.env.NEXT_PUBLIC_SIGNBOARD === "0") {
+      return "bg-zone-b";
+    }
+    return "bg-zone-d";
+  };
+
   // Determine grid layout based on number of destinations
   const getGridLayout = () => {
     const count = displayedDestinations.length;
@@ -80,7 +87,9 @@ export const WayfindingDisplay: React.FC<WayfindingDisplayProps> = ({
     <div className="flex flex-col min-h-screen bg-background p-8">
       {/* Header */}
       <div className="mb-4">
-        <div className="bg-zone text-zone-foreground px-8 py-6 rounded-lg shadow-lg">
+        <div
+          className={`${zoneClass()} text-zone-foreground px-8 py-6 rounded-lg shadow-lg`}
+        >
           <h1 className="text-5xl font-bold text-center">
             Zone {zone} - Level {level}
           </h1>
@@ -104,7 +113,7 @@ export const WayfindingDisplay: React.FC<WayfindingDisplayProps> = ({
                 {/* Show floor number below arrow if direction is up or down */}
                 {(destination.direction === "up" ||
                   destination.direction === "down") && (
-                  <div className="mt-2 text-xl font-bold text-primary">
+                  <div className="mt-2 text-4xl font-bold text-primary">
                     Level {destination.floor}
                   </div>
                 )}

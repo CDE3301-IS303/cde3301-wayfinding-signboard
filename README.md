@@ -10,14 +10,16 @@ NEXT_PUBLIC_BASE_URL=<base-url>
 
 Run the development server:
 
+For the signboard in Zone B
+
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm run dev:signboard0
+```
+
+For the signboard in Zone D
+
+```bash
+npm run dev:signboard1
 ```
 
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.

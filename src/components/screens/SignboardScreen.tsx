@@ -75,7 +75,7 @@ const sampleDestinations: Destination[] = [
   },
 ];
 
-const SIGNBOARD_ID = "0";
+const SIGNBOARD_ID = process.env.NEXT_PUBLIC_SIGNBOARD || "0";
 const POLL_INTERVAL = 3000; // ms
 const USER_DISPLAY_DURATION = 20000; // ms
 
@@ -96,6 +96,10 @@ const SignboardScreen = () => {
     DEFAULT_MAX_DESTINATIONS
   );
   const [page, setPage] = useState(0); // 0: first 4, 1: next 4
+  const [location, setLocation] = useState<{ zone: string; level: string }>({
+    zone: "B",
+    level: "1",
+  });
   const [csvDirections, setCsvDirections] = useState<Record<string, string>>(
     {}
   );
@@ -106,6 +110,13 @@ const SignboardScreen = () => {
     Destination[]
   >([]);
   const timeoutRef = useRef<NodeJS.Timeout | null>(null);
+
+  // Load location.json on mount
+  useEffect(() => {
+    fetch(`/lookup/signboard_${SIGNBOARD_ID}/location.json`)
+      .then((res) => res.json())
+      .then((data) => setLocation({ zone: data.zone, level: data.level }));
+  }, []);
 
   // Load CSV directions on mount
   useEffect(() => {
@@ -274,8 +285,8 @@ const SignboardScreen = () => {
     <div className="min-h-screen bg-background">
       {/* Wayfinding Display */}
       <WayfindingDisplay
-        zone="D"
-        level="1"
+        zone={location.zone}
+        level={location.level}
         destinations={displayDestinations}
         maxDestinations={maxDestinations}
       />
