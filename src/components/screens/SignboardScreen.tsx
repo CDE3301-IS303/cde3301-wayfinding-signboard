@@ -10,19 +10,9 @@ import {
 import Papa from "papaparse";
 
 const SIGNBOARD_ID = process.env.NEXT_PUBLIC_SIGNBOARD || "0";
-const POLL_INTERVAL = 3000; // ms
+const POLL_INTERVAL = 2000; // ms
 const USER_DISPLAY_DURATION = 20000; // ms
 
-// function parseCSV(csv: string): Record<string, string> {
-//   const lines = csv.split("\n").filter(Boolean);
-//   const result: Record<string, string> = {};
-//   for (let i = 1; i < lines.length; i++) {
-//     const [name, direction] = lines[i].split(/,(.+)/); // allow commas in name
-//     if (name && direction)
-//       result[name.replace(/^"|"$/g, "").trim()] = direction.trim();
-//   }
-//   return result;
-// }
 function parseCSV(csv: string): Record<string, string> {
   const result: Record<string, string> = {};
   const parsed = Papa.parse<string[]>(csv, {
@@ -67,20 +57,6 @@ const SignboardScreen = () => {
   const [zoneMap, setZoneMap] = useState<Record<string, string>>({});
   const timeoutRef = useRef<NodeJS.Timeout | null>(null);
 
-  // useEffect(() => {
-  //   fetch("/lookup/zone.csv")
-  //     .then((res) => res.text())
-  //     .then((csv) => {
-  //       const lines = csv.split("\n").filter(Boolean);
-  //       const map: Record<string, string> = {};
-  //       for (let i = 1; i < lines.length; i++) {
-  //         const [name, zone] = lines[i].split(/,(.+)/);
-  //         if (name && zone)
-  //           map[name.replace(/^"|"$/g, "").trim()] = zone.trim().toLowerCase();
-  //       }
-  //       setZoneMap(map);
-  //     });
-  // }, []);
   useEffect(() => {
     fetch("/lookup/zone.csv")
       .then((res) => res.text())
