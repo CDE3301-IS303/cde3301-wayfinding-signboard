@@ -50,7 +50,9 @@ module.exports = {
         // Wayfinding specific colours
         zone: {
           DEFAULT: "hsl(var(--zone-b-header))",
+          a: "hsl(var(--zone-a-header))",
           b: "hsl(var(--zone-b-header))",
+          c: "hsl(var(--zone-c-header))",
           d: "hsl(var(--zone-d-header))",
           foreground: "hsl(var(--zone-header-foreground))",
         },

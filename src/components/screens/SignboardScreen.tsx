@@ -8,72 +8,72 @@ import {
   DIRECTION_ORDER,
 } from "@/components/wayfinding/DirectionalArrows";
 
-const sampleDestinations: Destination[] = [
-  {
-    id: "1",
-    name: "Urgent Care Centre",
-    direction: "left",
-    iconType: "urgent-care",
-    unitNumber: "A01-05",
-    floor: "1",
-  },
-  {
-    id: "2",
-    name: "Rehabilitation 1",
-    direction: "right",
-    iconType: "ward",
-    unitNumber: "D01-04",
-    floor: "1",
-  },
-  {
-    id: "3",
-    name: "Endoscopy Centre",
-    direction: "here",
-    iconType: "endoscopy",
-    unitNumber: "D01-05",
-    floor: "1",
-  },
-  {
-    id: "4",
-    name: "NUCOHS Dental Clinic",
-    direction: "left",
-    iconType: "dental",
-    unitNumber: "D01-01",
-    floor: "1",
-  },
-  {
-    id: "5",
-    name: "Ear, Nose And Throat Centre",
-    direction: "left",
-    iconType: "ent",
-    unitNumber: "C01-01",
-    floor: "1",
-  },
-  {
-    id: "6",
-    name: "Surgery Centre",
-    direction: "left",
-    iconType: "surgery",
-    unitNumber: "C03-01",
-    floor: "1",
-  },
-  {
-    id: "7",
-    name: "Ward 2",
-    direction: "up",
-    iconType: "ward",
-    unitNumber: "",
-    floor: "2",
-  },
-  {
-    id: "8",
-    name: "Ward 3",
-    direction: "up",
-    iconType: "ward",
-    unitNumber: "",
-    floor: "2",
-  },
-];
+// const sampleDestinations: Destination[] = [
+//   {
+//     id: "1",
+//     name: "Urgent Care Centre",
+//     direction: "left",
+//     iconType: "urgent-care",
+//     unitNumber: "A01-05",
+//     floor: "1",
+//   },
+//   {
+//     id: "2",
+//     name: "Rehabilitation 1",
+//     direction: "right",
+//     iconType: "ward",
+//     unitNumber: "D01-04",
+//     floor: "1",
+//   },
+//   {
+//     id: "3",
+//     name: "Endoscopy Centre",
+//     direction: "here",
+//     iconType: "endoscopy",
+//     unitNumber: "D01-05",
+//     floor: "1",
+//   },
+//   {
+//     id: "4",
+//     name: "NUCOHS Dental Clinic",
+//     direction: "left",
+//     iconType: "dental",
+//     unitNumber: "D01-01",
+//     floor: "1",
+//   },
+//   {
+//     id: "5",
+//     name: "Ear, Nose And Throat Centre",
+//     direction: "left",
+//     iconType: "ent",
+//     unitNumber: "C01-01",
+//     floor: "1",
+//   },
+//   {
+//     id: "6",
+//     name: "Surgery Centre",
+//     direction: "left",
+//     iconType: "surgery",
+//     unitNumber: "C03-01",
+//     floor: "1",
+//   },
+//   {
+//     id: "7",
+//     name: "Ward 2",
+//     direction: "up",
+//     iconType: "ward",
+//     unitNumber: "",
+//     floor: "2",
+//   },
+//   {
+//     id: "8",
+//     name: "Ward 3",
+//     direction: "up",
+//     iconType: "ward",
+//     unitNumber: "",
+//     floor: "2",
+//   },
+// ];
 
 const SIGNBOARD_ID = process.env.NEXT_PUBLIC_SIGNBOARD || "0";
 const POLL_INTERVAL = 3000; // ms
@@ -100,6 +100,9 @@ const SignboardScreen = () => {
     zone: "B",
     level: "1",
   });
+  const [sampleDestinations, setSampleDestinations] = useState<Destination[]>(
+    []
+  );
   const [csvDirections, setCsvDirections] = useState<Record<string, string>>(
     {}
   );
@@ -111,12 +114,19 @@ const SignboardScreen = () => {
   >([]);
   const timeoutRef = useRef<NodeJS.Timeout | null>(null);
 
-  // Load location.json on mount
+  // Load location.json on mount or when SIGNBOARD_ID changes
   useEffect(() => {
     fetch(`/lookup/signboard_${SIGNBOARD_ID}/location.json`)
       .then((res) => res.json())
       .then((data) => setLocation({ zone: data.zone, level: data.level }));
   }, []);
+
+  // Load sampleDestinations on mount or when SIGNBOARD_ID changes
+  useEffect(() => {
+    fetch(`/lookup/signboard_${SIGNBOARD_ID}/sample.json`)
+      .then((res) => res.json())
+      .then((data) => setSampleDestinations(data));
+  }, [SIGNBOARD_ID]);
 
   // Load CSV directions on mount
   useEffect(() => {
