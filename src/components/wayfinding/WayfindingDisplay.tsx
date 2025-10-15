@@ -16,6 +16,7 @@ interface WayfindingDisplayProps {
   level: string;
   destinations: Destination[];
   maxDestinations?: 1 | 2 | 4 | 8;
+  zoneMap: Record<string, string>;
 }
 
 export const WayfindingDisplay: React.FC<WayfindingDisplayProps> = ({
@@ -23,6 +24,7 @@ export const WayfindingDisplay: React.FC<WayfindingDisplayProps> = ({
   level,
   destinations,
   maxDestinations = 8,
+  zoneMap,
 }) => {
   // Limit destinations to maxDestinations
   const displayedDestinations = destinations.slice(0, maxDestinations);
@@ -129,7 +131,13 @@ export const WayfindingDisplay: React.FC<WayfindingDisplayProps> = ({
               {/* Container for Medical Icon and Unit Number */}
               <div className="flex-shrink-0 mx-6 flex flex-col items-center">
                 {/* Medical Icon */}
-                <div className="bg-iconBg rounded-full p-4">
+                <div
+                  className={`rounded-full p-4 ${
+                    zoneMap[destination.name]
+                      ? `bg-zone-${zoneMap[destination.name]}`
+                      : "bg-iconBg"
+                  }`}
+                >
                   <MedicalIcon
                     type={destination.iconType}
                     className={`${getMedicalIconSize()}`}

@@ -1,0 +1,34 @@
+name,zone
+Diagnostic Imaging 2,A
+Urgent Care Centre,A
+Ward 8,A
+Ward 9,A
+Diagnostic Imaging 3,A
+Major Operating Theatres 1 & 2,A
+Ward 10,A
+Ward 11,A
+Intensive Care Unit 1,A
+Major Operating Theatres 3 & 4,A
+Ward 12,A
+Ward 13,A
+Clinical Measurement Centre,B
+Pharmacy,B
+Clinic J,B
+Clinic K,B
+Ward 7,B
+Care and Counselling,C
+"Ear, Nose and Throat Centre",C
+Eye Surgery Centre,C
+Surgery Centre,C
+Ambulatory Surgery Centre,D
+Endoscopy Centre,D
+NUCOHS Dental Clinic,D
+Orthopaedic Centre,D
+Rehabilitation 1,D
+Ward 2,D
+Ward 3,D
+Day Surgery Operating Theatre,D
+Ward 4,D
+Ward 5,D
+Dialysis Centre,D
+Diagnostic Imaging 1,D

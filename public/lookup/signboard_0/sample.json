@@ -9,6 +9,14 @@
   },
   {
     "id": "2",
+    "name": "Diagnostic Imaging 2",
+    "direction": "left",
+    "iconType": "imaging",
+    "unitNumber": "A01-04",
+    "floor": "1"
+  },
+  {
+    "id": "3",
     "name": "Rehabilitation 1",
     "direction": "right",
     "iconType": "rehab",
@@ -16,7 +24,7 @@
     "floor": "1"
   },
   {
-    "id": "3",
+    "id": "4",
     "name": "Endoscopy Centre",
     "direction": "right",
     "iconType": "endoscopy",
@@ -24,7 +32,7 @@
     "floor": "1"
   },
   {
-    "id": "4",
+    "id": "5",
     "name": "NUCOHS Dental Clinic",
     "direction": "right",
     "iconType": "dental",
@@ -32,7 +40,7 @@
     "floor": "1"
   },
   {
-    "id": "5",
+    "id": "6",
     "name": "Pharmacy",
     "direction": "left",
     "iconType": "pharmacy",
@@ -40,19 +48,11 @@
     "floor": "1"
   },
   {
-    "id": "6",
+    "id": "7",
     "name": "Surgery Centre",
     "direction": "left",
     "iconType": "surgery",
     "unitNumber": "C03-01",
-    "floor": "1"
-  },
-  {
-    "id": "7",
-    "name": "Diagnostic Imaging 2",
-    "direction": "left",
-    "iconType": "imaging",
-    "unitNumber": "A01-04",
     "floor": "1"
   },
   {

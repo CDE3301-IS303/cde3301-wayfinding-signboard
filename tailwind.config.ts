@@ -108,6 +108,12 @@ module.exports = {
       },
     },
   },
+  safelist: [
+    'bg-zone-a',
+    'bg-zone-b',
+    'bg-zone-c',
+    'bg-zone-d',
+  ],
   plugins: [require("tailwindcss-animate")],
 } 
 // satisfies Config;

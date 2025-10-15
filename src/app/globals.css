@@ -39,7 +39,7 @@ All colors MUST be HSL.
     /* Wayfinding specific colours */
     --zone-a-header: 330 100% 70%;
     --zone-b-header: 60 100% 45%;
-    --zone-c-header: 240 100% 50%;
+    --zone-c-header: 195, 100%, 60%;
     --zone-d-header: 120 60% 65%;
     --zone-header-foreground: 0 0% 100%;
     --destination-bg: 0 0% 100%;

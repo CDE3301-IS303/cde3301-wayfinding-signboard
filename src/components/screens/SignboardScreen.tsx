@@ -7,86 +7,38 @@ import {
   Direction,
   DIRECTION_ORDER,
 } from "@/components/wayfinding/DirectionalArrows";
-
-// const sampleDestinations: Destination[] = [
-//   {
-//     id: "1",
-//     name: "Urgent Care Centre",
-//     direction: "left",
-//     iconType: "urgent-care",
-//     unitNumber: "A01-05",
-//     floor: "1",
-//   },
-//   {
-//     id: "2",
-//     name: "Rehabilitation 1",
-//     direction: "right",
-//     iconType: "ward",
-//     unitNumber: "D01-04",
-//     floor: "1",
-//   },
-//   {
-//     id: "3",
-//     name: "Endoscopy Centre",
-//     direction: "here",
-//     iconType: "endoscopy",
-//     unitNumber: "D01-05",
-//     floor: "1",
-//   },
-//   {
-//     id: "4",
-//     name: "NUCOHS Dental Clinic",
-//     direction: "left",
-//     iconType: "dental",
-//     unitNumber: "D01-01",
-//     floor: "1",
-//   },
-//   {
-//     id: "5",
-//     name: "Ear, Nose And Throat Centre",
-//     direction: "left",
-//     iconType: "ent",
-//     unitNumber: "C01-01",
-//     floor: "1",
-//   },
-//   {
-//     id: "6",
-//     name: "Surgery Centre",
-//     direction: "left",
-//     iconType: "surgery",
-//     unitNumber: "C03-01",
-//     floor: "1",
-//   },
-//   {
-//     id: "7",
-//     name: "Ward 2",
-//     direction: "up",
-//     iconType: "ward",
-//     unitNumber: "",
-//     floor: "2",
-//   },
-//   {
-//     id: "8",
-//     name: "Ward 3",
-//     direction: "up",
-//     iconType: "ward",
-//     unitNumber: "",
-//     floor: "2",
-//   },
-// ];
+import Papa from "papaparse";
 
 const SIGNBOARD_ID = process.env.NEXT_PUBLIC_SIGNBOARD || "0";
 const POLL_INTERVAL = 3000; // ms
 const USER_DISPLAY_DURATION = 20000; // ms
 
+// function parseCSV(csv: string): Record<string, string> {
+//   const lines = csv.split("\n").filter(Boolean);
+//   const result: Record<string, string> = {};
+//   for (let i = 1; i < lines.length; i++) {
+//     const [name, direction] = lines[i].split(/,(.+)/); // allow commas in name
+//     if (name && direction)
+//       result[name.replace(/^"|"$/g, "").trim()] = direction.trim();
+//   }
+//   return result;
+// }
 function parseCSV(csv: string): Record<string, string> {
-  const lines = csv.split("\n").filter(Boolean);
   const result: Record<string, string> = {};
-  for (let i = 1; i < lines.length; i++) {
-    const [name, direction] = lines[i].split(/,(.+)/); // allow commas in name
-    if (name && direction)
-      result[name.replace(/^"|"$/g, "").trim()] = direction.trim();
+  const parsed = Papa.parse<string[]>(csv, {
+    skipEmptyLines: true,
+  });
+
+  // Skip header if first line looks like a header row
+  for (let i = 1; i < parsed.data.length; i++) {
+    const row = parsed.data[i];
+    if (!row || row.length < 2) continue;
+
+    const name = row[0]?.replace(/^"|"$/g, "").trim();
+    const direction = row[1]?.trim();
+    if (name && direction) result[name] = direction;
   }
+
   return result;
 }
 
@@ -112,14 +64,49 @@ const SignboardScreen = () => {
   const [combinedDestinations, setCombinedDestinations] = useState<
     Destination[]
   >([]);
+  const [zoneMap, setZoneMap] = useState<Record<string, string>>({});
   const timeoutRef = useRef<NodeJS.Timeout | null>(null);
+
+  // useEffect(() => {
+  //   fetch("/lookup/zone.csv")
+  //     .then((res) => res.text())
+  //     .then((csv) => {
+  //       const lines = csv.split("\n").filter(Boolean);
+  //       const map: Record<string, string> = {};
+  //       for (let i = 1; i < lines.length; i++) {
+  //         const [name, zone] = lines[i].split(/,(.+)/);
+  //         if (name && zone)
+  //           map[name.replace(/^"|"$/g, "").trim()] = zone.trim().toLowerCase();
+  //       }
+  //       setZoneMap(map);
+  //     });
+  // }, []);
+  useEffect(() => {
+    fetch("/lookup/zone.csv")
+      .then((res) => res.text())
+      .then((csv) => {
+        const parsed = Papa.parse<string[]>(csv, { skipEmptyLines: true });
+        const map: Record<string, string> = {};
+
+        for (let i = 1; i < parsed.data.length; i++) {
+          const row = parsed.data[i];
+          if (!row || row.length < 2) continue;
+
+          const name = row[0]?.replace(/^"|"$/g, "").trim();
+          const zone = row[1]?.trim().toLowerCase();
+          if (name && zone) map[name] = zone;
+        }
+
+        setZoneMap(map);
+      });
+  }, []);
 
   // Load location.json on mount or when SIGNBOARD_ID changes
   useEffect(() => {
     fetch(`/lookup/signboard_${SIGNBOARD_ID}/location.json`)
       .then((res) => res.json())
       .then((data) => setLocation({ zone: data.zone, level: data.level }));
-  }, []);
+  }, [SIGNBOARD_ID]);
 
   // Load sampleDestinations on mount or when SIGNBOARD_ID changes
   useEffect(() => {
@@ -299,6 +286,7 @@ const SignboardScreen = () => {
         level={location.level}
         destinations={displayDestinations}
         maxDestinations={maxDestinations}
+        zoneMap={zoneMap}
       />
     </div>
   );
