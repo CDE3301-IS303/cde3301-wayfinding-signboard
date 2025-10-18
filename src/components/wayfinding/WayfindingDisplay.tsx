@@ -31,9 +31,9 @@ export const WayfindingDisplay: React.FC<WayfindingDisplayProps> = ({
 
   const zoneClass = () => {
     if (process.env.NEXT_PUBLIC_SIGNBOARD === "0") {
-      return "bg-zone-b";
+      return "bg-zone-b text-black";
     }
-    return "bg-zone-d";
+    return "bg-zone-a text-zone-foreground";
   };
 
   // Determine grid layout based on number of destinations
@@ -89,9 +89,7 @@ export const WayfindingDisplay: React.FC<WayfindingDisplayProps> = ({
     <div className="flex flex-col min-h-screen bg-background p-8">
       {/* Header */}
       <div className="mb-4">
-        <div
-          className={`${zoneClass()} text-zone-foreground px-8 py-6 rounded-lg shadow-lg`}
-        >
+        <div className={`${zoneClass()} px-8 py-6 rounded-lg shadow-lg`}>
           <h1 className="text-5xl font-bold text-center">
             Zone {zone} - Level {level}
           </h1>

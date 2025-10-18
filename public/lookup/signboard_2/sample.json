@@ -1,0 +1,58 @@
+[
+  {
+    "id": "1",
+    "name": "Urgent Care Centre",
+    "iconType": "urgent-care",
+    "unitNumber": "A01-05",
+    "floor": "1"
+  },
+  {
+    "id": "2",
+    "name": "Rehabilitation 1",
+    "iconType": "rehab",
+    "unitNumber": "D01-04",
+    "floor": "1"
+  },
+  {
+    "id": "3",
+    "name": "Endoscopy Centre",
+    "iconType": "endoscopy",
+    "unitNumber": "D01-05",
+    "floor": "1"
+  },
+  {
+    "id": "4",
+    "name": "NUCOHS Dental Clinic",
+    "iconType": "dental",
+    "unitNumber": "D01-01",
+    "floor": "1"
+  },
+  {
+    "id": "5",
+    "name": "Ear, Nose and Throat Centre",
+    "iconType": "ent",
+    "unitNumber": "C01-01",
+    "floor": "1"
+  },
+  {
+    "id": "6",
+    "name": "Surgery Centre",
+    "iconType": "surgery",
+    "unitNumber": "C03-01",
+    "floor": "1"
+  },
+  {
+    "id": "7",
+    "name": "Ward 2",
+    "iconType": "ward",
+    "unitNumber": "",
+    "floor": "2"
+  },
+  {
+    "id": "8",
+    "name": "Ward 3",
+    "iconType": "ward",
+    "unitNumber": "",
+    "floor": "2"
+  }
+]

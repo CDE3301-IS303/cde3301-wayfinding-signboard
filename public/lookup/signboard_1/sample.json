@@ -1,66 +1,58 @@
 [
   {
     "id": "1",
-    "name": "Urgent Care Centre",
-    "direction": "left",
-    "iconType": "urgent-care",
-    "unitNumber": "A01-05",
+    "name": "Diagnostic Imaging 2",
+    "iconType": "imaging",
+    "unitNumber": "A01-04",
     "floor": "1"
   },
   {
     "id": "2",
-    "name": "Rehabilitation 1",
-    "direction": "right",
-    "iconType": "rehab",
-    "unitNumber": "D01-04",
+    "name": "Ward 8",
+    "iconType": "ward",
+    "unitNumber": "",
     "floor": "1"
   },
   {
     "id": "3",
-    "name": "Endoscopy Centre",
-    "direction": "here",
-    "iconType": "endoscopy",
-    "unitNumber": "D01-05",
-    "floor": "1"
-  },
-  {
-    "id": "4",
-    "name": "NUCOHS Dental Clinic",
-    "direction": "left",
-    "iconType": "dental",
-    "unitNumber": "D01-01",
-    "floor": "1"
-  },
-  {
-    "id": "5",
-    "name": "Ear, Nose and Throat Centre",
-    "direction": "left",
-    "iconType": "ent",
-    "unitNumber": "C01-01",
-    "floor": "1"
-  },
-  {
-    "id": "6",
-    "name": "Surgery Centre",
-    "direction": "left",
-    "iconType": "surgery",
-    "unitNumber": "C03-01",
-    "floor": "1"
-  },
-  {
-    "id": "7",
-    "name": "Ward 2",
-    "direction": "up",
+    "name": "Ward 10",
     "iconType": "ward",
     "unitNumber": "",
     "floor": "2"
   },
   {
-    "id": "8",
-    "name": "Ward 3",
-    "direction": "up",
+    "id": "4",
+    "name": "Ward 11",
     "iconType": "ward",
     "unitNumber": "",
+    "floor": "2"
+  },
+  {
+    "id": "5",
+    "name": "Ward 12",
+    "iconType": "ward",
+    "unitNumber": "",
+    "floor": "3"
+  },
+  {
+    "id": "6",
+    "name": "Ward 13",
+    "iconType": "ward",
+    "unitNumber": "",
+    "floor": "3"
+  },
+  {
+    "id": "7",
+    "name": "Clinic J",
+    "iconType": "outpatient",
+    "unitNumber": "B02-02",
+    "floor": "2"
+  },
+  {
+    "id": "8",
+    "name": "Clinic K",
+    "iconType": "outpatient",
+    "unitNumber": "B02-01",
     "floor": "2"
   }
 ]

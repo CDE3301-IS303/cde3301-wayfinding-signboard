@@ -16,7 +16,7 @@ For the signboard in Zone B
 npm run dev:signboard0
 ```
 
-For the signboard in Zone D
+For the signboard in Zone A
 
 ```bash
 npm run dev:signboard1
