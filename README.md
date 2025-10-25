@@ -10,6 +10,8 @@ NEXT_PUBLIC_BASE_URL=<base-url>
 
 Run the development server:
 
+**For the signboards in AH, make sure that you're on the main branch**
+
 For the signboard in Zone B
 
 ```bash
@@ -19,6 +21,24 @@ npm run dev:signboard0
 For the signboard in Zone A
 
 ```bash
+npm run dev:signboard1
+```
+
+**For the signboards in NUS, switch to the `cde-signboard` branch**
+
+```
+git checkout cde-signboard
+```
+
+For the signboard outside Department of Biomedical Engineering
+
+```
+npm run dev:signboard0
+```
+
+For the signboard outside LT6
+
+```
 npm run dev:signboard1
 ```
 
