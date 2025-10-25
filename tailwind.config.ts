@@ -48,6 +48,9 @@ module.exports = {
           foreground: "hsl(var(--card-foreground))",
         },
         // Wayfinding specific colours
+        nus: {
+          DEFAULT: "hsl(var(--nus-header))",
+        },
         zone: {
           DEFAULT: "hsl(var(--zone-b-header))",
           a: "hsl(var(--zone-a-header))",

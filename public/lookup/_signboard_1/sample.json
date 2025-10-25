@@ -1,0 +1,58 @@
+[
+  {
+    "id": "1",
+    "name": "Diagnostic Imaging 2",
+    "iconType": "imaging",
+    "unitNumber": "A01-04",
+    "floor": "1"
+  },
+  {
+    "id": "2",
+    "name": "Ward 8",
+    "iconType": "ward",
+    "unitNumber": "",
+    "floor": "1"
+  },
+  {
+    "id": "3",
+    "name": "Ward 10",
+    "iconType": "ward",
+    "unitNumber": "",
+    "floor": "2"
+  },
+  {
+    "id": "4",
+    "name": "Ward 11",
+    "iconType": "ward",
+    "unitNumber": "",
+    "floor": "2"
+  },
+  {
+    "id": "5",
+    "name": "Ward 12",
+    "iconType": "ward",
+    "unitNumber": "",
+    "floor": "3"
+  },
+  {
+    "id": "6",
+    "name": "Ward 13",
+    "iconType": "ward",
+    "unitNumber": "",
+    "floor": "3"
+  },
+  {
+    "id": "7",
+    "name": "Clinic J",
+    "iconType": "outpatient",
+    "unitNumber": "B02-02",
+    "floor": "2"
+  },
+  {
+    "id": "8",
+    "name": "Clinic K",
+    "iconType": "outpatient",
+    "unitNumber": "B02-01",
+    "floor": "2"
+  }
+]

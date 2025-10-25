@@ -1,0 +1,34 @@
+name,direction
+Diagnostic Imaging 2,straight
+Urgent Care Centre,straight
+Ward 8,straight
+Ward 9,straight
+Diagnostic Imaging 3,up
+Major Operating Theatres 1 & 2,up
+Ward 10,up
+Ward 11,up
+Intensive Care Unit 1,up
+Major Operating Theatres 3 & 4,up
+Ward 12,up
+Ward 13,up
+Clinical Measurement Centre,back
+Pharmacy,back
+Clinic J,back
+Clinic K,back
+Ward 7,back
+Care and Counselling,back
+"Ear, Nose and Throat Centre",back
+Eye Surgery Centre,back
+Surgery Centre,back
+Ambulatory Surgery Centre,back
+Endoscopy Centre,back
+NUCOHS Dental Clinic,back
+Orthopaedic Centre,back
+Rehabilitation 1,back
+Ward 2,back
+Ward 3,back
+Day Surgery Operating Theatre,back
+Ward 4,back
+Ward 5,back
+Dialysis Centre,back
+Diagnostic Imaging 1,back

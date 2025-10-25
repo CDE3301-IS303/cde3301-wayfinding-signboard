@@ -37,6 +37,7 @@ All colors MUST be HSL.
     --ring: 220 13% 18%;
 
     /* Wayfinding specific colours */
+    --nus-header: 211 95% 24%;
     --zone-a-header: 330 100% 70%;
     --zone-b-header: 60 100% 45%;
     --zone-c-header: 195, 100%, 60%;

@@ -10,13 +10,13 @@ NEXT_PUBLIC_BASE_URL=<base-url>
 
 Run the development server:
 
-For the signboard in Zone B
+For the signboard outside Department of Biomedical Engineering
 
 ```bash
 npm run dev:signboard0
 ```
 
-For the signboard in Zone A
+For the signboard outside LT6
 
 ```bash
 npm run dev:signboard1
@@ -46,3 +46,7 @@ Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/bui
 ## Healthcare Icons
 
 https://healthicons.org/
+
+## School Icons
+
+https://pictogrammers.com/libraries/
