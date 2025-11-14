@@ -3,10 +3,14 @@ import React, { useState, useEffect, useRef } from "react";
 //   WayfindingDisplay,
 //   Destination,
 // } from "@/components/wayfinding/WayfindingDisplay";
+// import {
+//   CdeWayfindingDisplay,
+//   Destination,
+// } from "@/components/wayfinding/CdeWayfindingDisplay";
 import {
-  CdeWayfindingDisplay,
+  ShowcaseWayfindingDisplay,
   Destination,
-} from "@/components/wayfinding/CdeWayfindingDisplay";
+} from "@/components/wayfinding/ShowcaseWayfindingDisplay";
 import {
   Direction,
   DIRECTION_ORDER,
@@ -37,8 +41,12 @@ function parseCSV(csv: string): Record<string, string> {
 }
 
 const SignboardScreen = () => {
-  const DEFAULT_MAX_DESTINATIONS: 1 | 2 | 4 | 8 = 4;
-  const [maxDestinations, setMaxDestinations] = useState<1 | 2 | 4 | 8>(
+  // const DEFAULT_MAX_DESTINATIONS: 1 | 2 | 4 | 8 = 4;
+  // const [maxDestinations, setMaxDestinations] = useState<1 | 2 | 4 | 8>(
+  //   DEFAULT_MAX_DESTINATIONS
+  // );
+  const DEFAULT_MAX_DESTINATIONS: 1 | 2 | 4 = 2;
+  const [maxDestinations, setMaxDestinations] = useState<1 | 2 | 4>(
     DEFAULT_MAX_DESTINATIONS
   );
   const [page, setPage] = useState(0); // 0: first 4, 1: next 4
@@ -46,10 +54,10 @@ const SignboardScreen = () => {
   //   zone: "B",
   //   level: "1",
   // });
-  const [location, setLocation] = useState<{ block: string; level: string }>({
-    block: "E4",
-    level: "4",
-  });
+  // const [location, setLocation] = useState<{ block: string; level: string }>({
+  //   block: "E4",
+  //   level: "4",
+  // });
   const [sampleDestinations, setSampleDestinations] = useState<Destination[]>(
     []
   );
@@ -86,12 +94,12 @@ const SignboardScreen = () => {
   }, []);
 
   // Load location.json on mount or when SIGNBOARD_ID changes
-  useEffect(() => {
-    fetch(`/lookup/signboard_${SIGNBOARD_ID}/location.json`)
-      .then((res) => res.json())
-      // .then((data) => setLocation({ zone: data.zone, level: data.level }));
-      .then((data) => setLocation({ block: data.block, level: data.level }));
-  }, [SIGNBOARD_ID]);
+  // useEffect(() => {
+  //   fetch(`/lookup/signboard_${SIGNBOARD_ID}/location.json`)
+  //     .then((res) => res.json())
+  //     // .then((data) => setLocation({ zone: data.zone, level: data.level }));
+  //     .then((data) => setLocation({ block: data.block, level: data.level }));
+  // }, [SIGNBOARD_ID]);
 
   // Load sampleDestinations on mount or when SIGNBOARD_ID changes
   useEffect(() => {
@@ -127,7 +135,7 @@ const SignboardScreen = () => {
             destination_id: string;
             destination_name: string;
             destination_icon: string;
-            destination_unitNumber: string;
+            // destination_unitNumber: string;
             destination_floor: string;
           }) => ({
             id: item.destination_id,
@@ -135,7 +143,7 @@ const SignboardScreen = () => {
             direction: (csvDirections[item.destination_name] ||
               "straight") as Direction,
             iconType: item.destination_icon || "",
-            unitNumber: item.destination_unitNumber || "",
+            // unitNumber: item.destination_unitNumber || "",
             floor: item.destination_floor || "",
           })
         );
@@ -219,7 +227,7 @@ const SignboardScreen = () => {
             name: userDest.destination_name,
             direction: direction as (typeof DIRECTION_ORDER)[number],
             iconType: userDest.destination_icon || "",
-            unitNumber: userDest.destination_unitNumber || "",
+            // unitNumber: userDest.destination_unitNumber || "",
             floor: userDest.destination_floor || "",
           });
         }
@@ -273,9 +281,13 @@ const SignboardScreen = () => {
         maxDestinations={maxDestinations}
         zoneMap={zoneMap}
       /> */}
-      <CdeWayfindingDisplay
+      {/* <CdeWayfindingDisplay
         block={location.block}
         level={location.level}
+        destinations={displayDestinations}
+        maxDestinations={maxDestinations}
+      /> */}
+      <ShowcaseWayfindingDisplay
         destinations={displayDestinations}
         maxDestinations={maxDestinations}
       />

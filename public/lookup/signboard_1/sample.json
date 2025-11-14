@@ -1,58 +1,26 @@
 [
   {
     "id": "1",
-    "name": "E-Cube",
-    "iconType": "workshop",
-    "unitNumber": "#04-05",
-    "floor": "4"
-  },
-  {
-    "id": "2",
-    "name": "LT6",
-    "iconType": "lecture",
-    "unitNumber": "",
-    "floor": "4"
-  },
-  {
-    "id": "3",
-    "name": "Cheers",
-    "iconType": "convenience-store",
-    "unitNumber": "",
-    "floor": "6"
-  },
-  {
-    "id": "4",
-    "name": "E2A Level 1",
-    "iconType": "building",
-    "unitNumber": "",
+    "name": "Find My Way Booth",
+    "iconType": "route",
     "floor": "1"
   },
   {
-    "id": "5",
-    "name": "E4A Level 7",
-    "iconType": "building",
-    "unitNumber": "",
-    "floor": "7"
+    "id": "2",
+    "name": "Toilet",
+    "iconType": "toilet",
+    "floor": "1"
   },
   {
-    "id": "6",
-    "name": "Arise and Shine",
-    "iconType": "bakery",
-    "unitNumber": "",
-    "floor": "4"
+    "id": "3",
+    "name": "Galassia",
+    "iconType": "",
+    "floor": "1"
   },
   {
-    "id": "7",
-    "name": "E3-06-06",
-    "iconType": "classroom",
-    "unitNumber": "",
-    "floor": "6"
-  },
-  {
-    "id": "8",
-    "name": "Active Learning Room",
-    "iconType": "classroom",
-    "unitNumber": "#04-04",
-    "floor": "4"
+    "id": "4",
+    "name": "Snacks",
+    "iconType": "food",
+    "floor": "1"
   }
 ]
